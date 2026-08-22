@@ -1,0 +1,132 @@
+/* ===== NAVBAR ===== */
+.navbar {
+  background: var(--ink);
+  color: var(--text-on-dark);
+  padding: 0.8rem 0;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  border-bottom: 2px solid;
+  border-image: var(--lane-line) 1;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--ember), var(--amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: var(--text-on-dark);
+  border-radius: 4px;
+  transition: 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+  background: var(--ember);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
+  background: var(--ember);
+}
+
+/* ===== DROPDOWN MENU ===== */
+.dropdown-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--ink-soft);
+  padding: 0.5rem 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(244, 241, 234, 0.08);
+  border-top: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.dropdown-menu.open {
+  display: flex;
+}
+
+.dropdown-menu a,
+.dropdown-logout {
+  padding: 0.8rem 1.5rem;
+  color: rgba(244, 241, 234, 0.85);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.06);
+  text-align: left;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dropdown-menu a:hover,
+.dropdown-logout:hover {
+  background: var(--ember);
+  color: var(--text-on-dark);
+}
+
+.dropdown-logout {
+  color: #ffb4a8;
+}
+.dropdown-logout:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 769px) {
+  .dropdown-menu {
+    max-width: 320px;
+    left: auto;
+    right: 20px;
+    border-radius: var(--radius);
+    top: calc(100% + 10px);
+  }
+}

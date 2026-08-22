@@ -1,0 +1,155 @@
+/* ============================================================
+   RentFlow — base styles & design tokens
+
+   Direction: "after-hours road trip." Dark asphalt surfaces,
+   warm paper-cream content panels, and ember/amber signal-light
+   accents. A dashed lane-line motif threads through dividers,
+   the hero, and the splash loader to tie the whole site to one
+   idea: the road.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* ---- Color ---- */
+  --ink: #12141a;
+  --ink-soft: #1b1e26;
+  --asphalt: #1e222b;
+  --asphalt-soft: #2a2f3a;
+  --paper: #faf7f0;
+  --paper-dim: #f0ebe0;
+  --ember: #ff5a36;
+  --ember-dark: #e14620;
+  --amber: #ffb238;
+  --go: #3fb27f;
+  --slate: #5b6472;
+  --text: #1b1d22;
+  --text-on-dark: #f4f1ea;
+  --success: #3fb27f;
+  --danger: #e5484d;
+  --warning: #ffb238;
+
+  /* ---- Type ---- */
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* ---- Layout ---- */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 24px;
+  --shadow: 0 10px 30px -10px rgba(18, 20, 26, 0.28);
+  --shadow-hover: 0 22px 48px -14px rgba(18, 20, 26, 0.38);
+  --shadow-glow: 0 0 0 1px rgba(255, 90, 54, 0.14), 0 16px 40px -12px rgba(255, 90, 54, 0.3);
+  --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Repeating dashes = lane markings. The site's signature motif. */
+  --lane-line: repeating-linear-gradient(
+    90deg,
+    var(--ember) 0px,
+    var(--ember) 22px,
+    transparent 22px,
+    transparent 42px
+  );
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 178, 56, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(255, 90, 54, 0.18), transparent 45%),
+    linear-gradient(rgba(14, 16, 21, 0.74), rgba(14, 16, 21, 0.74)),
+    url('/images/Inspire%20Rent%20A%20Car.jpeg');
+  background-size: cover, cover, cover, cover;
+  background-position: center, center, center, center;
+  background-attachment: fixed, fixed, fixed, fixed;
+  background-repeat: no-repeat;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Typography ---- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: 0.02em; }
+h4 { font-size: 1.1rem; letter-spacing: 0.02em; }
+
+p {
+  font-weight: 400;
+  color: #3a4149;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition);
+}
+
+/* ---- Layout helpers ---- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 20px);
+}
+
+/* ---- Utility ---- */
+.text-center { text-align: center; }
+.text-muted { color: var(--slate); }
+.text-white { color: var(--text-on-dark); }
+
+/* ---- Accessibility & motion ---- */
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Responsive base sizing ---- */
+@media (max-width: 768px) {
+  html { font-size: 16px; }
+  body {
+    background-attachment: scroll, scroll, scroll, scroll;
+  }
+}
+
+@media (max-width: 480px) {
+  html { font-size: 15px; }
+}
