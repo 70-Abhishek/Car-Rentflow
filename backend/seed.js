@@ -18,6 +18,8 @@ const User = mongoose.model('User', UserSchema);
 const CarSchema = new mongoose.Schema({
   name: String,
   model: String,
+  brand: String,
+  carType: String,
   year: Number,
   pricePerDay: Number,
   fuelType: String,
@@ -325,7 +327,15 @@ const seed = async () => {
       }
     ];
 
-    await Car.insertMany(cars);
+    const carsWithCategories = cars.map(car => ({
+      ...car,
+      brand: car.name.split(' ')[0] === 'Maruti' ? 'Maruti Suzuki' : car.name.split(' ')[0],
+      carType: ['Innova Crysta', 'TUV 300'].includes(car.model) ? 'MPV'
+        : ['Ciaz'].includes(car.model) ? 'Sedan'
+          : 'SUV'
+    }));
+
+    await Car.insertMany(carsWithCategories);
     console.log(`✅ Successfully seeded ${cars.length} cars with today's market rental prices!`);
     console.log('✅ Database seeding completed!');
     process.exit(0);

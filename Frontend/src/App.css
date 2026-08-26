@@ -356,6 +356,21 @@ input, select, textarea {
   color: var(--text);
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--slate);
+  opacity: 1;
+}
+
+.dark-surface,
+.dark-surface h1,
+.dark-surface h2,
+.dark-surface h3,
+.dark-surface p,
+.dark-surface label {
+  color: var(--text-on-dark);
+}
+
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--ember);

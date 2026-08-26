@@ -52,7 +52,7 @@ function App() {
       )}
 
       <div className={`app-wrapper ${showSplash ? 'hidden' : ''}`}>
-        <Router>
+        <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <Navbar />
           <main className="app-main">
             <Routes>

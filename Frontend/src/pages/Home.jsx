@@ -495,13 +495,14 @@
 
 // ---------------------------------  33333333333333333333--------------------------
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './Home.css';
 
 function Home() {
   const [cars, setCars] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [suggestion, setSuggestion] = useState('popular');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -521,6 +522,25 @@ function Home() {
       navigate('/login');
     }
   };
+
+  const handleViewDetails = (carId) => {
+    const token = localStorage.getItem('token');
+    navigate(token ? `/cars/${carId}` : '/login');
+  };
+
+  const suggestionOptions = [
+    { id: 'popular', label: 'Popular picks', icon: 'ti-star' },
+    { id: 'family', label: 'Family trips', icon: 'ti-users' },
+    { id: 'budget', label: 'Best value', icon: 'ti-wallet' },
+    { id: 'electric', label: 'Electric drive', icon: 'ti-bolt' }
+  ];
+
+  const recommendedCars = cars.filter((car) => {
+    if (suggestion === 'family') return car.seatingCapacity >= 7;
+    if (suggestion === 'budget') return car.pricePerDay <= 4000;
+    if (suggestion === 'electric') return car.fuelType === 'Electric';
+    return car.availability !== false;
+  }).slice(0, 3);
 
   if (loading) {
     return (
@@ -546,6 +566,47 @@ function Home() {
         <div className="hero-background">
           <div className="hero-accent accent-1"></div>
           <div className="hero-accent accent-2"></div>
+        </div>
+      </section>
+
+      <section className="suggestions-section" aria-labelledby="suggestions-title">
+        <div className="suggestions-copy">
+          <span className="suggestions-kicker">Find your match</span>
+          <h2 id="suggestions-title">A better car for every plan</h2>
+          <p>Tell us what your trip needs and we will point you toward a few strong choices.</p>
+        </div>
+        <div className="suggestion-options" role="group" aria-label="Choose a car recommendation">
+          {suggestionOptions.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className={`suggestion-option ${suggestion === option.id ? 'active' : ''}`}
+              onClick={() => setSuggestion(option.id)}
+              aria-pressed={suggestion === option.id}
+            >
+              <i className={`ti ${option.icon}`}></i>
+              <span>{option.label}</span>
+            </button>
+          ))}
+        </div>
+        <div className="suggestion-results">
+          {recommendedCars.length > 0 ? recommendedCars.map((car) => (
+            <button
+              key={car._id}
+              type="button"
+              className="suggestion-car"
+              onClick={() => handleViewDetails(car._id)}
+            >
+              <img src={car.image || 'https://via.placeholder.com/400x300?text=Car'} alt={car.name} />
+              <span className="suggestion-car-info">
+                <strong>{car.name}</strong>
+                <small>₹{car.pricePerDay}/day · {car.seatingCapacity} seats</small>
+              </span>
+              <i className="ti ti-arrow-up-right"></i>
+            </button>
+          )) : (
+            <p className="suggestion-empty">No exact matches yet. Browse the full fleet for more choices.</p>
+          )}
         </div>
       </section>
 
@@ -591,7 +652,10 @@ function Home() {
                       <span className="price-amount">₹{car.pricePerDay}</span>
                       <span className="price-period">/day</span>
                     </div>
-                    <button className="btn btn-primary btn-sm">
+                    <button
+                      onClick={() => handleViewDetails(car._id)}
+                      className="btn btn-primary btn-sm"
+                    >
                       View
                     </button>
                   </div>

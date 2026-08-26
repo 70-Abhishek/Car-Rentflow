@@ -115,12 +115,14 @@ body {
   font-weight: 700;
   margin-bottom: 0.5rem;
   letter-spacing: -0.5px;
+  color: var(--text-on-dark);
 }
 
 .cars-header p {
   font-size: 1.1rem;
   opacity: 0.95;
   font-weight: 300;
+  color: var(--text-on-dark);
 }
 
 /* Container */

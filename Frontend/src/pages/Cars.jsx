@@ -162,6 +162,7 @@
 
 // ------------------------------------ 111111111111111111111111111---------------------------
 
+
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
@@ -176,7 +177,9 @@ function Cars() {
     priceMin: '',
     priceMax: '',
     fuelType: '',
-    seating: ''
+    seating: '',
+    brand: '',
+    carType: ''
   });
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeFilters, setActiveFilters] = useState(0);
@@ -222,7 +225,7 @@ function Cars() {
   };
 
   const clearFilters = () => {
-    setFilters({ search: '', priceMin: '', priceMax: '', fuelType: '', seating: '' });
+    setFilters({ search: '', priceMin: '', priceMax: '', fuelType: '', seating: '', brand: '', carType: '' });
     setSearchParams({});
     setActiveFilters(0);
     setShowFilters(false);
@@ -353,6 +356,44 @@ function Cars() {
             </div>
 
             <div className="filter-group">
+              <label htmlFor="brand" className="filter-label">Car Brand</label>
+              <select
+                id="brand"
+                name="brand"
+                value={filters.brand}
+                onChange={handleFilterChange}
+                className="filter-select"
+              >
+                <option value="">All Brands</option>
+                <option value="Mahindra">Mahindra</option>
+                <option value="Maruti Suzuki">Maruti Suzuki</option>
+                <option value="Suzuki">Suzuki</option>
+                <option value="Hyundai">Hyundai</option>
+                <option value="Toyota">Toyota</option>
+                <option value="Tata">Tata</option>
+                <option value="Kia">Kia</option>
+                <option value="Volkswagen">Volkswagen</option>
+              </select>
+            </div>
+
+            <div className="filter-group">
+              <label htmlFor="carType" className="filter-label">Car Type</label>
+              <select
+                id="carType"
+                name="carType"
+                value={filters.carType}
+                onChange={handleFilterChange}
+                className="filter-select"
+              >
+                <option value="">All Car Types</option>
+                <option value="SUV">SUV</option>
+                <option value="Sedan">Sedan</option>
+                <option value="MPV">MPV</option>
+                <option value="Hatchback">Hatchback</option>
+              </select>
+            </div>
+
+            <div className="filter-group">
               <label htmlFor="seating" className="filter-label">Seating Capacity</label>
               <select 
                 id="seating"
@@ -414,6 +455,18 @@ function Cars() {
                 <span className="filter-tag">
                   👥 {filters.seating} Seats
                   <button onClick={() => removeFilter('seating')}><i className="ti ti-x"></i></button>
+                </span>
+              )}
+              {filters.brand && (
+                <span className="filter-tag">
+                  🏷️ {filters.brand}
+                  <button onClick={() => removeFilter('brand')}><i className="ti ti-x"></i></button>
+                </span>
+              )}
+              {filters.carType && (
+                <span className="filter-tag">
+                  🚙 {filters.carType}
+                  <button onClick={() => removeFilter('carType')}><i className="ti ti-x"></i></button>
                 </span>
               )}
             </div>

@@ -11,10 +11,6 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('✅ Connected to MongoDB'))
-  .catch(err => console.error('❌ MongoDB connection error:', err));
-
 // ---------- User Schema ----------
 const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -33,6 +29,8 @@ const User = mongoose.model('User', UserSchema);
 const CarSchema = new mongoose.Schema({
   name: { type: String, required: true },
   model: { type: String, required: true },
+  brand: { type: String, required: true },
+  carType: { type: String, enum: ['SUV', 'Sedan', 'MPV', 'Hatchback'], required: true },
   year: { type: Number, required: true },
   pricePerDay: { type: Number, required: true },
   fuelType: { type: String, enum: ['Petrol', 'Diesel', 'Hybrid', 'Electric'], required: true },
@@ -105,13 +103,15 @@ app.post('/api/auth/login', async (req, res) => {
 // ---------- Car routes ----------
 app.get('/api/cars', async (req, res) => {
   try {
-    const { priceMin, priceMax, fuelType, seating, search } = req.query;
+    const { priceMin, priceMax, fuelType, seating, brand, carType, search } = req.query;
     let filter = {};
     if (priceMin || priceMax) filter.pricePerDay = {};
     if (priceMin) filter.pricePerDay.$gte = Number(priceMin);
     if (priceMax) filter.pricePerDay.$lte = Number(priceMax);
     if (fuelType) filter.fuelType = fuelType;
     if (seating) filter.seatingCapacity = Number(seating);
+    if (brand) filter.brand = brand;
+    if (carType) filter.carType = carType;
     if (search) filter.$or = [
       { name: { $regex: search, $options: 'i' } },
       { model: { $regex: search, $options: 'i' } }
@@ -291,4 +291,15 @@ app.use('/api/payments', require('./routes/payments'));
 app.use('/api/reminders', require('./routes/reminders'));
 
 // ---------- Start server ----------
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+const startServer = async () => {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log('✅ Connected to MongoDB');
+    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+  } catch (err) {
+    console.error('❌ MongoDB connection error:', err);
+    process.exit(1);
+  }
+};
+
+startServer();
