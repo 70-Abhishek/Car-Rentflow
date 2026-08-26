@@ -11,6 +11,10 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', service: 'RentFlow backend' });
+});
+
 // ---------- User Schema ----------
 const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
