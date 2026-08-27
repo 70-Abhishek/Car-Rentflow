@@ -35,9 +35,19 @@ const CarSchema = new mongoose.Schema({
   model: { type: String, required: true },
   year: { type: Number, required: true },
   pricePerDay: { type: Number, required: true },
+  // Optional USD price for classification/thresholds
+  priceUsd: { type: Number },
   fuelType: { type: String, enum: ['Petrol', 'Diesel', 'Hybrid', 'Electric'], required: true },
   seatingCapacity: { type: Number, required: true },
   transmission: { type: String, enum: ['Manual', 'Automatic'], required: true },
+  // Suggested feature fields for car-type suggestion
+  groundClearanceCm: { type: Number },
+  cargoVolumeL: { type: Number },
+  horsepower: { type: Number },
+  zeroTo60: { type: Number },
+  luxuryFeaturesCount: { type: Number, default: 0 },
+  hasSportSuspension: { type: Boolean, default: false },
+  isTwoDoor: { type: Boolean, default: false },
   mileage: String,
   image: { type: String, default: 'https://via.placeholder.com/400x300?text=Car' },
   features: [String],
@@ -289,6 +299,8 @@ app.use('/api/drivers', require('./routes/drivers'));
 app.use('/api/invoices', require('./routes/invoices'));
 app.use('/api/payments', require('./routes/payments'));
 app.use('/api/reminders', require('./routes/reminders'));
+// Car type suggestion route
+app.use('/api/suggestions', require('./routes/suggestions'));
 
 // ---------- Start server ----------
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
